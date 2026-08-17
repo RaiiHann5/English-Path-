@@ -1,0 +1,566 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Poppins', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Light-blue base + UK-flag red/blue, run through a neobrutalist filter:
+     flat, saturated, high-contrast against near-black ink. */
+  --color-bg: #E7F2FF;
+  --color-bg-soft: #F4F9FF;
+  --color-panel: #FFFFFF;
+  --color-sky: #8FD0FF;
+  --color-sky-deep: #2E9BE6;
+  --color-blue: #1D4FE0;
+  --color-blue-deep: #0B2F91;
+  --color-ink: #0E1220;
+  --color-red: #EF3350;
+  --color-red-deep: #B3132E;
+  --color-red-soft: #FFE1E6;
+  --color-cream: #FFFDF6;
+}
+
+html {
+  /* Lenis drives the actual smoothing; this is just a safety fallback */
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-red);
+  color: white;
+}
+
+/* ---------------------------------------------------------------- */
+/* Google Translate integration: keep the widget fully invisible and */
+/* stop it from injecting its own banner/highlight/tooltip chrome.   */
+/* ---------------------------------------------------------------- */
+#google_translate_element,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+.skiptranslate > iframe {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- */
+/* Neobrutalist core: thick ink borders + hard, un-blurred shadows.  */
+/* ---------------------------------------------------------------- */
+.neo {
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+}
+.neo-sm {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+.neo-lg {
+  border: 3px solid var(--color-ink);
+  box-shadow: 10px 10px 0 0 var(--color-ink);
+}
+.neo-flat {
+  border: 3px solid var(--color-ink);
+  box-shadow: none;
+}
+
+/* Bouncy hover: card lifts up-left, shadow grows; press flattens it. */
+.neo-hover {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.neo-hover:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 11px 11px 0 0 var(--color-ink);
+}
+.neo-hover:active {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+.neo-btn {
+  border: 3px solid var(--color-ink);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+}
+.neo-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+@media (min-width: 1024px) {
+  .neo-hover:hover {
+    transform: translate(-5px, -5px) rotate(var(--tilt, -0.6deg));
+  }
+}
+
+/* Graph-paper grid: a nod to the notebook/study theme, replaces soft blur */
+.grid-paper {
+  background-image: linear-gradient(var(--color-sky) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--color-sky) 1.5px, transparent 1.5px);
+  background-size: 34px 34px;
+  opacity: 0.35;
+}
+
+/* Ticket / boarding-pass perforation, kept as the site's connective motif */
+.ticket-notch::before,
+.ticket-notch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 3px solid var(--color-ink);
+  background: var(--notch-bg, var(--color-bg));
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.ticket-notch::before {
+  left: -13px;
+}
+.ticket-notch::after {
+  right: -13px;
+}
+
+/* Diagonal red/blue "caution stripe" ribbon used as a section divider */
+.stripe-ribbon {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-blue) 0px,
+    var(--color-blue) 22px,
+    var(--color-red) 22px,
+    var(--color-red) 44px
+  );
+}
+
+/* Infinite marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-track-reverse {
+  animation-name: marqueeReverse;
+  animation-duration: 32s;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Gentle bobbing float for doodles/badges */
+.animate-float {
+  animation: floatY 5s ease-in-out infinite;
+}
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(var(--r, 0deg));
+  }
+}
+
+/* Playful wiggle, triggered on hover of the parent */
+.group:hover .group-wiggle {
+  animation: wiggle 550ms ease-in-out;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+}
+
+/* Underline that draws itself in on hover, used for nav links */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 3px;
+  width: 100%;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.link-draw:hover::after {
+  transform: scaleX(1);
+}
+
+/* Pop-scale entrance used by Reveal */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Auth pages (login/signup): soft glass look, separate from the     */
+/* hard-shadow neobrutalist system used across the rest of the site. */
+/* ---------------------------------------------------------------- */
+@keyframes blobDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4%, -6%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, 4%) scale(0.96);
+  }
+}
+.animate-blob {
+  animation: blobDrift 16s ease-in-out infinite;
+}
+.animate-blob-slow {
+  animation: blobDrift 22s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+.animate-orb {
+  animation: orbFloat 6.5s ease-in-out infinite;
+}
+
+@keyframes orbShine {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-10%, -10%) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(10%, 10%) rotate(8deg);
+  }
+}
+.animate-orb-shine {
+  animation: orbShine 5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.scale-in {
+  opacity: 0;
+  animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.auth-card {
+  box-shadow: 0 30px 80px -20px rgba(11, 47, 145, 0.35),
+    0 10px 30px -10px rgba(14, 18, 32, 0.15);
+}
+
+.auth-input {
+  transition: box-shadow 200ms ease, background-color 200ms ease,
+    border-color 200ms ease;
+}
+.auth-input:focus-within {
+  background-color: #fff;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 4px rgba(29, 79, 224, 0.12);
+}
+
+.auth-btn {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease, filter 220ms ease;
+}
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgba(239, 51, 80, 0.55);
+  filter: brightness(1.04);
+}
+.auth-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 6px 16px -8px rgba(239, 51, 80, 0.5);
+}
+
+.auth-ghost-btn {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease, background-color 200ms ease;
+}
+.auth-ghost-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(14, 18, 32, 0.25);
+}
+.auth-ghost-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------------------------------------------------------------- */
+/* Auth wizard (neobrutalist): step transitions, OTP, progress, tabs */
+/* ---------------------------------------------------------------- */
+@keyframes stepSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.step-enter {
+  animation: stepSlideIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sign In ↔ Sign Up transition: both panels stay mounted, stacked in the
+   same grid cell, and simply crossfade + slide via Tailwind's `transition-all`
+   (see loginPanelClass/signupPanelClass in Login.jsx) — no keyframes needed,
+   the browser handles the interpolation so it never stutters. */
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.check-pop {
+  animation: checkPop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes shakeX {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-5px);
+  }
+  40%,
+  60% {
+    transform: translateX(5px);
+  }
+}
+.shake-once {
+  animation: shakeX 420ms ease;
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawCheck 550ms ease forwards 150ms;
+}
+
+@keyframes popCelebrate {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(16px);
+  }
+  70% {
+    transform: scale(1.03) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.pop-celebrate {
+  animation: popCelebrate 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.otp-box {
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease, background-color 160ms ease;
+}
+.otp-box:focus {
+  outline: none;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+  background-color: var(--color-sky) / 0.15;
+}
+
+.neo-input {
+  border: 2.5px solid var(--color-ink);
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms ease;
+}
+.neo-input:focus-within {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+
+.tab-thumb {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progress-seg {
+  transition: background-color 380ms ease;
+}
+
+.spin-slow {
+  animation: spin 0.9s linear infinite;
+}
+
+/* Small-amplitude float for wider elements (stat bars, cards) where the
+   full 9px doodle bob would feel too jumpy. */
+@keyframes floatYSmall {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.animate-float-sm {
+  animation: floatYSmall 4.5s ease-in-out infinite;
+}
+
+/* Playful continuous tilt/bob for small inline icons inside badges,
+   e.g. the party-popper / waving-hand icons on the auth panel. */
+@keyframes badgeIconBounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-10deg);
+  }
+}
+.animate-badge-icon {
+  animation: badgeIconBounce 1.8s ease-in-out infinite;
+}
+
+/* Soft pulsing ring around the "active" step icon in the signup wizard */
+@keyframes breatheRing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+  }
+}
+.animate-breathe {
+  animation: breatheRing 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-up,
+  .scale-in {
+    opacity: 1;
+  }
+}
